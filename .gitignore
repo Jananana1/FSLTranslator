@@ -1,0 +1,10 @@
+# datasets
+fsl-105-dataset/
+gesture_data/
+
+# zip files
+*.zip
+
+# optional
+node_modules/
+.env

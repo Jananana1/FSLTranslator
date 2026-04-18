@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FSL Sign Language Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- MediaPipe Tasks Vision (for custom model) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/vision_bundle.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FSL Translator">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤟 FSL Sign Language Translator</h1>
+            <p>Translate Filipino Sign Language gestures into speech</p>
+        </header>
+
+        <main>
+            <!-- Video container -->
+            <div class="video-container">
+                <video id="video" autoplay playsinline></video>
+            </div>
+
+            <!-- Recognition result panel -->
+            <div class="result-panel">
+                <div class="recognized-text">
+                    <h3>Recognized Sign:</h3>
+                    <div id="gesture-output" class="gesture-text">Waiting for sign...</div>
+                </div>
+                <button id="speak-btn" class="speak-btn">🔊 Speak Translation</button>
+            </div>
+
+            <!-- Learning Panel with link to learning.html -->
+            <div class="learning-panel">
+                <h3>📚 Learn FSL</h3>
+                <div class="lesson-buttons">
+                    <button class="lesson-btn" data-sign="Hello">👋 Hello</button>
+                    <button class="lesson-btn" data-sign="Thank You">🙏 Thank You</button>
+                    <button class="lesson-btn" data-sign="I Love You">❤️ I Love You</button>
+                    <button class="lesson-btn" data-sign="Yes">👍 Yes</button>
+                    <button class="lesson-btn" data-sign="No">👎 No</button>
+                </div>
+                <div class="quiz-section">
+                    <h3>📝 Quiz Mode</h3>
+                    <div id="quiz-question" class="quiz-question">Click "Start Quiz" to begin!</div>
+                    <div class="quiz-controls">
+                        <button id="start-quiz" class="quiz-btn">Start Quiz</button>
+                        <button id="check-quiz" class="quiz-btn" disabled>Check Answer</button>
+                    </div>
+                    <div id="quiz-feedback" class="quiz-feedback"></div>
+                </div>
+                <!-- Button to Learning Page -->
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="learning.html" class="camera-btn" style="background: #28a745; text-decoration: none; display: inline-block;">📚 Browse All FSL Signs</a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <button id="start-camera" class="camera-btn">📷 Start Camera</button>
+            <button id="stop-camera" class="camera-btn stop">⏹️ Stop Camera</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
